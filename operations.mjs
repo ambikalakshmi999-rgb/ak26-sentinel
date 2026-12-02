@@ -55,7 +55,7 @@ async function run(context, mode){
         if(mode==='baseline'&&info.hash){insert('baselines',name,{File:file,'SHA-256':info.hash,Time:now});changes++;}
         if(mode==='scan'&&status!==previous.get(file)){
           insert('integrity-state',name,{File:file,Status:status});
-          if(status!=='Verified'){insert('alerts',name,{File:file,Status:status,Time:now});changes++;}
+          if(status!=='Verified'){insert('alerts',name,{File:file,Status:status,Time:now,...(info.hash ? {'Observed SHA-256':info.hash} : {})});changes++;}
         }
       }
       audit(name,mode==='baseline'?'Baseline':'Scan',results.length+' checked, '+changes+' records added');
