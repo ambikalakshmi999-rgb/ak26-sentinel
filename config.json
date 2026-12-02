@@ -1,0 +1,105 @@
+{
+  "slug": "ak26-sentinel",
+  "name": "AK26 Sentinel",
+  "layout": "sentinel",
+  "category": "DEFENSIVE SECURITY",
+  "heading": "File integrity",
+  "description": "Baseline approved files, detect integrity changes and review an audit trail.",
+  "tables": {
+    "alerts": {
+      "label": "Integrity alerts",
+      "description": "Review changes detected in configured files.",
+      "fields": {
+        "File": "text",
+        "Status": "text",
+        "Time": "text"
+      },
+      "readonly": true
+    },
+    "baselines": {
+      "label": "File baselines",
+      "description": "Compare subsequent scans against the stored SHA-256 baseline.",
+      "fields": {
+        "File": "text",
+        "SHA-256": "text",
+        "Time": "text"
+      },
+      "readonly": true
+    },
+    "audit": {
+      "label": "Audit trail",
+      "description": "Review recorded security and access events.",
+      "fields": {
+        "Event": "text",
+        "Detail": "text",
+        "Time": "text"
+      },
+      "readonly": true
+    }
+  },
+  "samples": {
+    "alerts": [
+      [
+        "policy.ini",
+        "Modified",
+        "Example observation"
+      ],
+      [
+        "backup.index",
+        "Missing",
+        "Example observation"
+      ]
+    ],
+    "baselines": [
+      [
+        "policy.ini",
+        "Example digest",
+        "Example baseline"
+      ]
+    ],
+    "audit": [
+      [
+        "Scan",
+        "2 simulated observations",
+        "Example observation"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Integrity alerts",
+      "kind": "alerts"
+    },
+    {
+      "label": "Tracked baselines",
+      "kind": "baselines"
+    },
+    {
+      "label": "Audit entries",
+      "kind": "audit"
+    }
+  ],
+  "report": {
+    "title": "Integrity alerts by status",
+    "kind": "alerts",
+    "group": "Status"
+  },
+  "recent": "alerts",
+  "actions": [
+    {
+      "id": "baseline",
+      "label": "Capture initial baselines",
+      "kind": "baselines",
+      "admin": true
+    },
+    {
+      "id": "scan",
+      "label": "Scan configured files",
+      "kind": "alerts",
+      "admin": true
+    }
+  ],
+  "identity": "ALK26",
+  "tagline": "Quiet ambition. Meaningful innovation.",
+  "signature": "Engineered by ALK26."
+}
